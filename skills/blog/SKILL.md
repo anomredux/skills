@@ -73,7 +73,8 @@ After writing the draft, check every item below. If any item fails, fix it and r
 
 **Content Integrity:**
 - [ ] No fabricated content — every claim traces back to the source or user's answers
-- [ ] Code blocks are identical to the source
+- [ ] Code blocks are identical to the source (except redacted secrets)
+- [ ] No secrets in output — API keys, tokens, passwords, connection strings replaced with `<REDACTED>`
 - [ ] Post length is proportional to source length (no padding)
 
 **Writing Style (Strunk):**
@@ -161,6 +162,11 @@ Follow Strunk's principles:
 | Puffery disguised as emphasis | non-negotiable, vital, crucial, indispensable | Use specifics instead |
 | Promotional adjectives | robust, powerful, state-of-the-art | Not your job to sell |
 | Formatting overuse | Excessive bullets, bold on every line, emoji | Let the content carry weight |
+
+### Credential Safety
+
+- **Redact secrets before output.** If the source content contains patterns that look like API keys, tokens, passwords, or connection strings, replace them with `<REDACTED>` in the output and warn the user.
+- Never reproduce `.env` variables, Bearer tokens, or private keys in the final blog post.
 
 ### Tone
 
